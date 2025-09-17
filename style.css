@@ -1,0 +1,46 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#1f2937;color:#e6eef6;padding:20px;}
+.centered{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;}
+.centered input{padding:8px;margin:10px 0;border-radius:6px;border:none;width:200px;}
+.centered .btn{padding:8px 16px;border-radius:6px;border:none;background:#10b981;color:#fff;font-weight:bold;cursor:pointer;}
+.centered .btn:hover{background:#0f8f63;}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.top-actions button{margin:5px 5px 0 0;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-bottom:20px;}
+.card{background:#111827;padding:15px;border-radius:10px;text-align:center;box-shadow:0 4px 6px rgba(0,0,0,0.3);transition:transform 0.3s;}
+.card:hover{transform:scale(1.05);}
+.card h3{margin-bottom:10px;}
+.big{font-size:1.5em;font-weight:bold;transition:all 0.3s;}
+.box{background:#111827;padding:15px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.3);margin-bottom:20px;}
+.main.box{flex:1;}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+form input, form select, form textarea{padding:8px;border-radius:6px;border:none;flex:1;}
+form textarea{resize:none;}
+
+/* Campos do formulário de fiados - mesma proporção dos campos de movimentação */
+form#form-fiado {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+form#form-fiado input, form#form-fiado textarea {flex:1 1 100%; padding:8px; border-radius:6px; border:none;}
+form#form-fiado textarea {min-height:60px; resize:vertical;}
+
+.btn{background:#3b82f6;color:#fff;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;transition:all 0.2s;}
+.btn:hover{background:#2563eb;}
+.btn.ghost{background:transparent;border:1px solid #3b82f6;color:#3b82f6;}
+.btn.ghost:hover{background:#3b82f6;color:#fff;}
+.btn-pago{background:#10b981;color:#fff;padding:6px 10px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:4px;transition:all 0.2s;}
+.btn-pago:hover{background:#0f8f63;}
+.table{width:100%;border-collapse:collapse;margin-top:10px;}
+.table th, .table td{padding:8px;text-align:left;border-bottom:1px solid #374151;}
+.table th{background:#111827;}
+.table td.pendente{color:#f87171;font-weight:bold;}
+.table td.pago{color:#10b981;font-weight:bold;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:100;}
+.modal-content{background:#1f2937;padding:20px;border-radius:10px;width:90%;max-width:500px;}
+.modal-content h3{margin-bottom:10px;}
+.modal-content button{margin-top:10px;}
+footer{text-align:center;margin-top:20px;font-size:0.9em;color:#9ca3af;}
+.muted{color:#9ca3af;font-size:0.9em;}
+#chart-mov{width:100%;max-width:400px;height:200px;margin:auto;display:block;}
+.filter-time{margin-bottom:10px;margin-top:5px;}
+.tooltip{position:relative;display:inline-block;cursor:pointer;}
+.tooltip .tooltiptext{visibility:hidden;width:140px;background-color:#374151;color:#fff;text-align:center;border-radius:6px;padding:5px;position:absolute;z-index:1;bottom:125%;left:50%;margin-left:-70px;opacity:0;transition:opacity 0.3s;}
+.tooltip:hover .tooltiptext{visibility:visible;opacity:1;}

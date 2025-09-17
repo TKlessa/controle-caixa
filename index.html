@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Caixa Avançado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="login" class="centered">
+  <h1>Controle de Caixa</h1>
+  <p>Digite o PIN para acessar:</p>
+  <input type="password" id="login-pass" placeholder="PIN de acesso" />
+  <button id="btn-login" class="btn">Entrar</button>
+</section>
+
+<section id="app" style="display:none; max-width:1200px; margin:auto;">
+  <header>
+    <h1>Controle de Caixa</h1>
+    <div class="top-actions">
+      <button id="btn-export-csv" class="btn">Exportar CSV</button>
+      <button id="btn-export-pdf" class="btn">Exportar PDF</button>
+      <button id="btn-backup" class="btn ghost">Backup</button>
+      <button id="btn-clear" class="btn ghost">Limpar Dados</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cards -->
+    <section class="grid">
+      <div class="card">
+        <h3>Entradas</h3>
+        <p id="total-entradas" class="big">R$ 0,00</p>
+      </div>
+      <div class="card">
+        <h3>Saídas</h3>
+        <p id="total-saidas" class="big">R$ 0,00</p>
+      </div>
+      <div class="card">
+        <h3>Saldo</h3>
+        <p id="saldo" class="big">R$ 0,00</p>
+      </div>
+    </section>
+
+    <!-- Gráfico -->
+    <section class="box">
+      <h3>Gráfico Entradas x Saídas</h3>
+      <canvas id="chart-mov"></canvas>
+    </section>
+
+    <!-- Movimentações -->
+    <section class="grid">
+      <div class="main box">
+        <h3>Movimentações</h3>
+
+        <label for="filter-time">Filtrar por:</label>
+        <select id="filter-time" class="filter-time">
+          <option value="all">Todos</option>
+          <option value="today">Hoje</option>
+          <option value="7days">Últimos 7 dias</option>
+          <option value="month">Último mês</option>
+        </select>
+
+        <form id="form-mov">
+          <select id="mov-tipo">
+            <option value="entrada">Entrada</option>
+            <option value="saida">Saída</option>
+          </select>
+          <input id="mov-cliente" placeholder="Cliente (opcional)">
+          <input id="mov-desc" placeholder="Descrição">
+          <input id="mov-valor" type="number" placeholder="Valor">
+          <button type="button" id="add-mov" class="btn">Adicionar</button>
+        </form>
+
+        <label for="filter-client">Filtrar por cliente:</label>
+        <input type="text" id="filter-client" placeholder="Nome do cliente">
+
+        <table id="tbl-mov" class="table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Tipo</th>
+              <th>Descrição</th>
+              <th>Valor</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Fiados -->
+      <div class="side box">
+        <h3>Fiados</h3>
+        <form id="form-fiado">
+          <input id="fiado-cliente" placeholder="Cliente">
+          <input id="fiado-valor" type="number" placeholder="Valor">
+          <textarea id="fiado-obs" placeholder="Observações" rows="4"></textarea>
+          <button type="button" id="add-fiado" class="btn">Adicionar Fiado</button>
+        </form>
+        <p><b>Pendentes:</b> <span id="fiados-count">0</span></p>
+        <p><b>Perdas:</b> <span id="perdas">R$ 0,00</span></p>
+        <div id="fiados-preview" class="muted"></div>
+        <button id="show-fiados" class="btn ghost">Ver todos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Controle de Caixa Avançado - Feito com ❤️</p>
+  </footer>
+</section>
+
+<!-- Modal Fiados -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Lista de Fiados</h3>
+    <div id="modal-body"></div>
+    <button id="close-modal" class="btn">Fechar</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
